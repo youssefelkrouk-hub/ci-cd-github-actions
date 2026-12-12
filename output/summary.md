@@ -2,12 +2,12 @@
 
 | | |
 |---|---:|
-| Files | sales_2026_10.csv, sales_2026_11_week1.csv |
-| Rows read | 4,912 |
+| Files | sales_2026_10.csv, sales_2026_11_week1.csv, sales_2026_11_week2.csv |
+| Rows read | 5,796 |
 | Duplicates removed | 7 |
 | Rows rejected | 7 |
-| Valid sales | 4,898 |
-| Revenue (MAD) | 105,632.00 |
+| Valid sales | 5,782 |
+| Revenue (MAD) | 125,354.00 |
 
 | Reject reason | Rows |
 |---|---:|

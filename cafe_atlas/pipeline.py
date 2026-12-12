@@ -2,7 +2,7 @@
 
     data/raw/*.csv  ->  extract  ->  clean  ->  transform  ->  quality checks  ->  output/
 
-Run it from the lab/ folder:
+Run it from the repo root:
     python -m cafe_atlas.pipeline                      (reads data/raw, writes output/)
     python -m cafe_atlas.pipeline --input other/folder --output somewhere/else
 """
@@ -34,7 +34,10 @@ def clean(raw):
     df = raw.drop_duplicates(subset="sale_id").copy()
     sold_at = pd.to_datetime(df["sold_at"], format="%Y-%m-%d %H:%M:%S", errors="coerce")
     quantity = pd.to_numeric(df["quantity"], errors="coerce")
-    unit_price = pd.to_numeric(df["unit_price"], errors="coerce")
+    unit_price = pd.to_numeric(
+        df["unit_price"].astype(str).str.replace(",", ".", regex=False),
+        errors="coerce",
+    )
 
     rules = [  # the first rule that matches gives the reason
         (sold_at.isna(), "invalid sold_at"),

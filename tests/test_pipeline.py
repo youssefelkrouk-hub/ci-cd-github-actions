@@ -27,12 +27,18 @@ def test_duplicates_are_removed():
     (("B3", "2026-10-01 09:00:00", "", "Msemen", "1", "8"), "missing city"),
     (("B4", "2026-10-01 09:00:00", "Fes", "Msemen", "0", "8"), "quantity <= 0"),
     (("B5", "2026-10-01 09:00:00", "Fes", "Msemen", "-2", "8"), "quantity <= 0"),
-    (("B6", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "8,00"), "invalid unit_price"),
+    (("B6", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "abc"), "invalid unit_price"),
 ])
 def test_broken_rows_go_to_quarantine(row, reason):
     sales, rejected = clean(raw(GOOD, row))
     assert list(sales["sale_id"]) == ["A1"]
     assert list(rejected["reject_reason"]) == [reason]
+
+
+def test_decimal_comma_is_accepted():
+    sales, rejected = clean(raw(GOOD, ("C1", "2026-10-01 10:00:00", "Fes", "Msemen", "1", "15,00")))
+    assert len(rejected) == 0
+    assert sales.loc[sales["sale_id"] == "C1", "unit_price"].iloc[0] == 15.0
 
 
 def test_revenue_is_quantity_times_price():
@@ -58,7 +64,7 @@ def test_one_row_per_day_and_city():
 def test_quality_gate_fails_when_a_file_is_too_broken():
     good_file = raw(*[(f"A{i}", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "8") for i in range(97)], file="ok.csv")
     bad_file = raw(("C1", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "8"),
-                   *[(f"B{i}", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "8,00") for i in range(2)],
+                   *[(f"B{i}", "2026-10-01 09:00:00", "Fes", "Msemen", "1", "abc") for i in range(2)],
                    file="bad.csv")
     rows = pd.concat([good_file, bad_file], ignore_index=True)
     sales, rejected = clean(rows)
