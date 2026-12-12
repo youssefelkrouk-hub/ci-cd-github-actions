@@ -6,10 +6,6 @@ on:
   pull_request:          # every PR, every new commit pushed to a PR
   workflow_call:         # CD reuses this workflow as its first stage
 
-defaults:
-  run:
-    working-directory: lab
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: lab/requirements*.txt
+          cache-dependency-path: requirements*.txt
 
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
@@ -37,12 +33,12 @@ jobs:
         run: python -m cafe_atlas.pipeline
 
       - name: Show the summary on the run page
-        if: always() && hashFiles('lab/output/summary.md') != ''
+        if: always() && hashFiles('output/summary.md') != ''
         run: cat output/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the report (downloadable from the run page)
-        if: always() && hashFiles('lab/output/index.html') != ''
+        if: always() && hashFiles('output/index.html') != ''
         uses: actions/upload-artifact@v7
         with:
           name: report
-          path: lab/output/
+          path: output/
