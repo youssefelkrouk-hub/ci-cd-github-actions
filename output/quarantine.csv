@@ -1,0 +1,8 @@
+sale_id,sold_at,city,product,quantity,unit_price,source_file,reject_reason
+261027-TAN-904,2026-10-27 25:61:00,Tanger,Cappuccino,1,20,sales_2026_10.csv,invalid sold_at
+261012-RAB-901,2026-10-12 09:14:02,Rabat,Nous-nous,0,14,sales_2026_10.csv,quantity <= 0
+261023-XXX-903,2026-10-23 08:05:33,,Cafe noir,1,12,sales_2026_10.csv,missing city
+261019-MAR-902,2026-10-19 17:40:51,Marrakech,Msemen,-2,8,sales_2026_10.csv,quantity <= 0
+261106-FES-903,2026-11-06 18:03:47,Fes,Panini poulet,1,,sales_2026_11_week1.csv,invalid unit_price
+261105-AGA-902,,Agadir,The a la menthe,1,15,sales_2026_11_week1.csv,invalid sold_at
+261103-CAS-901,2026-11-03 10:22:10,Casablanca,Croissant,0,9,sales_2026_11_week1.csv,quantity <= 0
