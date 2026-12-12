@@ -39,7 +39,7 @@ jobs:
       - name: Build the image
         run: |
           docker build -t "${{ steps.name.outputs.image }}" \
-            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" lab
+            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" .
 
       - name: Push the image
         run: docker push "${{ steps.name.outputs.image }}"
@@ -48,7 +48,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: github-pages # add a "required reviewer" on this environment = manual approval
+      name: github-pages # required reviewer on this environment = manual approval
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - name: Log in to ghcr.io
