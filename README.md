@@ -2,6 +2,7 @@
 
 A Python data pipeline for processing sales data from six Moroccan cities, automated and deployed using GitHub Actions.
 
+## Project Architecture
 
 ![Café Atlas CI/CD Architecture](ci_cd/Architecture.png)
 
