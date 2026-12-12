@@ -39,7 +39,7 @@ jobs:
       - name: Build the image
         run: |
           docker build -t "${{ steps.name.outputs.image }}" \
-            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" lab
+            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" .
 
       - name: Push the image
         run: docker push "${{ steps.name.outputs.image }}"
